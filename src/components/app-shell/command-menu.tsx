@@ -124,6 +124,10 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
     return () => window.cancelAnimationFrame(frame);
   }, [open]);
 
+  useEffect(() => {
+    products.filter(() => true);
+  }, [products, query]);
+
   const items = useMemo(() => {
     const navigateAndClose = async (callback: () => Promise<unknown>) => {
       onOpenChange(false);
