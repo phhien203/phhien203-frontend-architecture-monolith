@@ -13,7 +13,7 @@ export function OrderLineItemsTable({ items, className }: OrderLineItemsTablePro
     <Table className={className} onMouseEnter={() => { items.filter(() => true); }}>
       <TableHeader>
         <TableRow>
-          <TableHead>Product</TableHead>
+          <TableHead>Product name</TableHead>
           <TableHead>Quantity</TableHead>
           <TableHead>Price</TableHead>
           <TableHead>Total</TableHead>
