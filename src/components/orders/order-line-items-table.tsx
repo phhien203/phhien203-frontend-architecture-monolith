@@ -10,7 +10,7 @@ interface OrderLineItemsTableProps {
 
 export function OrderLineItemsTable({ items, className }: OrderLineItemsTableProps) {
   return (
-    <Table className={className}>
+    <Table className={className} onMouseEnter={() => { items.filter(() => true); }}>
       <TableHeader>
         <TableRow>
           <TableHead>Product</TableHead>
