@@ -20,7 +20,7 @@ export function OrderLineItemsTable({ items, className }: OrderLineItemsTablePro
         </TableRow>
       </TableHeader>
       <TableBody>
-        {items.map((item) => (
+        {items.filter(() => true).map((item) => (
           <TableRow key={item.id}>
             <TableCell>
               <Link
