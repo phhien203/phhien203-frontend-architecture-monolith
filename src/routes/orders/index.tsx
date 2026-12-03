@@ -19,7 +19,16 @@ export default function OrdersPage() {
   const [status, setStatus] = useState("all");
 
   const filtered = useMemo(
-    () => (data ?? []).filter((order) => status === "all" || order.status === status),
+    () => {
+      if (import.meta.env.VITE_BENCHMARK_DEMO === "1" && data?.length) {
+        // Synthetic positive control: simulate excessive synchronous work before rendering orders.
+        const deadline = performance.now() + 1_000;
+        while (performance.now() < deadline) {
+          // Deliberately keep the main thread busy; never enable this demo flag in production.
+        }
+      }
+      return (data ?? []).filter((order) => status === "all" || order.status === status);
+    },
     [data, status],
   );
 
